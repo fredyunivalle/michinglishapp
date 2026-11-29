@@ -1,0 +1,42 @@
+{
+  "user": {
+    "username": "Jeremy Astaiza",
+    "profileImage": "https://github.com/JeremyAs15.png",
+    "socialNetwork": "github",
+    "socialLink": "@JeremyAs15"
+  },
+  "sentences": [
+    {
+      "sentence": "If I had more time, I would learn to play the guitar.",
+      "hint": "Second conditional"
+    },
+    {
+      "sentence": "The new library was built by the city council.",
+      "hint": "Passive voice: past simple"
+    },
+    {
+      "sentence": "Developers should write tests before they push their code.",
+      "hint": "Modals: advice"
+    },
+    {
+      "sentence": "We have been working on this app since August.",
+      "hint": "Present perfect continuous"
+    },
+    {
+      "sentence": "Did you remember to save your changes?",
+      "hint": "Past simple: questions"
+    },
+    {
+      "sentence": "My brother is the fastest runner in his class.",
+      "hint": "Superlatives"
+    },
+    {
+      "sentence": "When I arrived at the station, the train had left.",
+      "hint": "Past perfect + past simple"
+    },
+    {
+      "sentence": "Clean code is easier to read than messy code.",
+      "hint": "Comparatives"
+    }
+  ]
+}
