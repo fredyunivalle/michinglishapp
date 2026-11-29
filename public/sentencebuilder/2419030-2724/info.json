@@ -1,0 +1,90 @@
+{
+  "user": {
+    "username": "Santiago Guerrero",
+    "profileImage": "https://github.com/santzero86.png",
+    "socialNetwork": "github",
+    "socialLink": "@santzero86"
+  },
+  "sentences": [
+    {
+      "sentence": "Our prototype needs a power cable.",
+      "hint": "Use the present simple to say what the prototype needs."
+    },
+    {
+      "sentence": "Who borrowed my wireless mouse?",
+      "hint": "Ask a past simple question about the person who borrowed something."
+    },
+    {
+      "sentence": "This projector has two speakers.",
+      "hint": "Use the present simple to describe the projector."
+    },
+    {
+      "sentence": "The loading screen has disappeared.",
+      "hint": "Use the present perfect to describe a change on screen."
+    },
+    {
+      "sentence": "Which button starts the countdown?",
+      "hint": "Ask which button to press to start counting down."
+    },
+    {
+      "sentence": "Whose laptop is overheating?",
+      "hint": "Ask who owns the device that is getting too hot."
+    },
+    {
+      "sentence": "Nobody remembered the password.",
+      "hint": "Use a negative subject to explain why the team could not sign in."
+    },
+    {
+      "sentence": "Can anyone hear the echo?",
+      "hint": "Ask the audience a yes or no question using a modal verb."
+    },
+    {
+      "sentence": "Our recording was interrupted.",
+      "hint": "Use the past passive to describe what happened to the recording."
+    },
+    {
+      "sentence": "How long will the upload take?",
+      "hint": "Ask about the duration of a future action."
+    },
+    {
+      "sentence": "Where does this cable go?",
+      "hint": "Ask where to connect the cable."
+    },
+    {
+      "sentence": "My badge unlocks the booth.",
+      "hint": "Start with the object you wear and say what it unlocks."
+    },
+    {
+      "sentence": "Has the rehearsal started yet?",
+      "hint": "Ask a present perfect question and put the time word last."
+    },
+    {
+      "sentence": "These headphones belong to Maya.",
+      "hint": "Start with the headphones and end with their owner."
+    },
+    {
+      "sentence": "Why did the screen flicker?",
+      "hint": "Ask for the cause of a past event."
+    },
+    {
+      "sentence": "Nobody likes a blurry diagram.",
+      "hint": "Start with a negative subject and put the adjective before its noun."
+    },
+    {
+      "sentence": "What caused the delay?",
+      "hint": "Ask for the cause without using a helping verb."
+    },
+    {
+      "sentence": "Our booth needs better lighting.",
+      "hint": "Start with the place and describe the improvement it needs."
+    },
+    {
+      "sentence": "Is this seat taken?",
+      "hint": "Ask a short question before sitting down."
+    },
+    {
+      "sentence": "Who designed these badges?",
+      "hint": "Ask for the person responsible for the badge designs."
+    }
+  ]
+}
