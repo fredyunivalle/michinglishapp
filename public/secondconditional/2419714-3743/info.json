@@ -1,0 +1,46 @@
+{
+  "user": {
+    "username": "Nicolle Paz",
+    "profileImage": "https://i.postimg.cc/B6c3cKBD/foto.jpg",
+    "socialNetwork": "instagram",
+    "socialLink": "@nicollee_p16"
+  },
+  "topics": [
+    {
+      "topic": "second conditional",
+      "questions": [
+        {
+          "question": "If the campus library _____ open later, I would study there after class.",
+          "options": [
+            "stayed",
+            "stays",
+            "will stay",
+            "would stay"
+          ],
+          "answer": "stayed"
+        },
+        {
+          "question": "If I knew how to fix my bike, I _____ it myself.",
+          "options": [
+            "will repair",
+            "would repair",
+            "repaired",
+            "would repaired"
+          ],
+          "answer": "would repair"
+        },
+        {
+          "question": "If we _____ have to carry our laptops, we would walk to campus.",
+          "options": [
+            "don't",
+            "won't",
+            "wouldn't",
+            "didn't"
+          ],
+          "answer": "didn't"
+        }
+      ]
+    }
+  ]
+}
+      
