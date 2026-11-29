@@ -1,0 +1,50 @@
+{
+  "user": {
+    "username": "Norman Guiliano Sanchez",
+    "profileImage": "https://avatars.githubusercontent.com/u/70729166?v=4",
+    "socialNetwork": "github",
+    "socialLink": "@normansanchezt"
+  },
+  "sentences": [
+    {
+      "sentence": "I will call you as soon as I arrive.",
+      "hint": "Future with will: promises"
+    },
+    {
+      "sentence": "They are going to move to Madrid next year.",
+      "hint": "Going to: future plans"
+    },
+    {
+      "sentence": "Will you help me carry these heavy boxes?",
+      "hint": "Future with will: requests"
+    },
+    {
+      "sentence": "Take an umbrella because it is going to rain.",
+      "hint": "Going to: predictions with evidence"
+    },
+    {
+      "sentence": "She will not forget your birthday this time.",
+      "hint": "Future with will: negative"
+    },
+    {
+      "sentence": "We are meeting our new teacher tomorrow morning.",
+      "hint": "Present continuous: future arrangements"
+    },
+    {
+      "sentence": "What are you going to do after graduation?",
+      "hint": "Going to: future questions"
+    },
+    {
+      "sentence": "By next Friday, I will have finished the report.",
+      "hint": "Future perfect"
+    },
+    {
+      "sentence": "At eight tonight, we will be watching the match.",
+      "hint": "Future continuous"
+    },
+    {
+      "sentence": "I am sure everything will be fine!",
+      "hint": "Future with will: reassurance"
+    }
+  ]
+}
