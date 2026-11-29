@@ -35,6 +35,96 @@
       "wrong": "where did the cursor go",
       "correct": "where the cursor went",
       "explanation": "Inside an indirect question, use statement word order: “where the cursor went.”"
+    },
+    {
+      "sentence": "Each of the cameras have a spare battery.",
+      "wrong": "have",
+      "correct": "has",
+      "explanation": "Each refers to one camera at a time, so it takes the singular verb “has.”"
+    },
+    {
+      "sentence": "We tested the speakers while the lunch break.",
+      "wrong": "while",
+      "correct": "during",
+      "explanation": "Use “during” before a noun phrase such as “the lunch break.”"
+    },
+    {
+      "sentence": "The presenter avoided to mention the surprise feature.",
+      "wrong": "to mention",
+      "correct": "mentioning",
+      "explanation": "The verb “avoid” takes a gerund such as “mentioning.”"
+    },
+    {
+      "sentence": "The microphone picked up too many noise from the hallway.",
+      "wrong": "many",
+      "correct": "much",
+      "explanation": "Use “much” for an amount of noise and “many” for separate sounds."
+    },
+    {
+      "sentence": "The host introduced herself and then gave we the clicker.",
+      "wrong": "we",
+      "correct": "us",
+      "explanation": "The people receiving the clicker are the object of “gave,” so use “us.”"
+    },
+    {
+      "sentence": "We ordered an spare adapter for the workshop.",
+      "wrong": "an",
+      "correct": "a",
+      "explanation": "Use “a” before the consonant sound at the start of “spare.”"
+    },
+    {
+      "sentence": "The technician cut the cable into two halfs.",
+      "wrong": "halfs",
+      "correct": "halves",
+      "explanation": "The plural of “half” is “halves.”"
+    },
+    {
+      "sentence": "This is the tablet who controls the stage lights.",
+      "wrong": "who",
+      "correct": "that",
+      "explanation": "Use “that” or “which” for a device and “who” for a person."
+    },
+    {
+      "sentence": "Our designer can draws a new icon before lunch.",
+      "wrong": "draws",
+      "correct": "draw",
+      "explanation": "A verb following “can” stays in its base form."
+    },
+    {
+      "sentence": "We have already chose a title for the opening slide.",
+      "wrong": "chose",
+      "correct": "chosen",
+      "explanation": "The present perfect uses “have” with the past participle “chosen.”"
+    },
+    {
+      "sentence": "The camera stopped working because of its battery was empty.",
+      "wrong": "because of",
+      "correct": "because",
+      "explanation": "Use “because” before a clause with its own subject and verb."
+    },
+    {
+      "sentence": "The host asked everyone to listen the recording.",
+      "wrong": "listen",
+      "correct": "listen to",
+      "explanation": "Use “listen to” when naming the sound or recording you want someone to hear."
+    },
+    {
+      "sentence": "The new menu is easier to navigate then the old one.",
+      "wrong": "then",
+      "correct": "than",
+      "explanation": "Use “than” to compare the two menus."
+    },
+    {
+      "sentence": "That green light means the printer is ready, isn't it?",
+      "wrong": "isn't it",
+      "correct": "doesn't it",
+      "explanation": "The tag matches the main verb “means,” so it uses “does.”"
+    },
+    {
+      "sentence": "Both of the spare keyboard fit in my backpack.",
+      "wrong": "keyboard",
+      "correct": "keyboards",
+      "explanation": "Use a plural noun after “both of the” because you mean two items."
     }
   ]
 }
