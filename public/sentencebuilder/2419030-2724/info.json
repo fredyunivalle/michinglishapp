@@ -1,0 +1,30 @@
+{
+  "user": {
+    "username": "Santiago Guerrero",
+    "profileImage": "https://github.com/santzero86.png",
+    "socialNetwork": "github",
+    "socialLink": "@santzero86"
+  },
+  "sentences": [
+    {
+      "sentence": "Our prototype needs a power cable.",
+      "hint": "Use the present simple to say what the prototype needs."
+    },
+    {
+      "sentence": "Who borrowed my wireless mouse?",
+      "hint": "Ask a past simple question about the person who borrowed something."
+    },
+    {
+      "sentence": "This projector has two speakers.",
+      "hint": "Use the present simple to describe the projector."
+    },
+    {
+      "sentence": "The loading screen has disappeared.",
+      "hint": "Use the present perfect to describe a change on screen."
+    },
+    {
+      "sentence": "Which button starts the countdown?",
+      "hint": "Ask which button to press to start counting down."
+    }
+  ]
+}
