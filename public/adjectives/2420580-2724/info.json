@@ -1,0 +1,45 @@
+{
+  "user": {
+    "username": "Juan Pablo Escamilla",
+    "profileImage": "https://github.com/jpeskmilla.png",
+    "socialNetwork": "github",
+    "socialLink": "@jpeskmilla"
+  },
+  "topics": [
+    {
+      "topic": "adjectives",
+      "questions": [
+        {
+          "question": "The glass vase is _____, so handle it carefully.",
+          "options": [
+            "fragility",
+            "fragilely",
+            "fragile",
+            "fragment"
+          ],
+          "answer": "fragile"
+        },
+        {
+          "question": "The second puzzle was _____ than the first one.",
+          "options": [
+            "most challenging",
+            "more challenging",
+            "challenge",
+            "challengingly"
+          ],
+          "answer": "more challenging"
+        },
+        {
+          "question": "Of all the routes, this one is the _____.",
+          "options": [
+            "short",
+            "shortly",
+            "shorter",
+            "shortest"
+          ],
+          "answer": "shortest"
+        }
+      ]
+    }
+  ]
+}
