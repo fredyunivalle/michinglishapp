@@ -1,0 +1,14 @@
+{
+  "user": {
+    "username": "Freddy Alexander Melo Buitrago",
+    "profileImage": "https://avatars.githubusercontent.com/u/1?v=4",
+    "socialNetwork": "github",
+    "socialLink": "https://github.com/Alexander-Motion"
+  },
+  "words": [
+    { "id": 1, "en": "brave", "es": "valiente" },
+    { "id": 2, "en": "quiet", "es": "tranquilo" },
+    { "id": 3, "en": "honest", "es": "honesto" },
+    { "id": 4, "en": "helpful", "es": "servicial" }
+ ]
+}
