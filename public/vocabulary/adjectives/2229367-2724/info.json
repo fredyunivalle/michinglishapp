@@ -1,0 +1,30 @@
+{
+  "user": {
+    "username": "Julian Mosquera",
+    "profileImage": "https://campusvirtual.univalle.edu.co/moodle/pluginfile.php/3269836/user/icon/mooveuv/f1?rev=94624140",
+    "socialNetwork": "facebook",
+    "socialLink": "https://www.facebook.com/julian.j.m.198417/"
+  },
+  "words": [
+    {
+      "id": 1,
+      "en": "resilient",
+      "es": "resiliente"
+    },
+    {
+      "id": 2,
+      "en": "resourceful",
+      "es": "ingenioso"
+    },
+    {
+      "id": 3,
+      "en": "thoughtful",
+      "es": "considerado"
+    },
+    {
+      "id": 4,
+      "en": "reliable",
+      "es": "confiable"
+    }
+  ]
+}
