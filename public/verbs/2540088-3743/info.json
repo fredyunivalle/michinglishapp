@@ -1,0 +1,65 @@
+{
+  "user": {
+    "username": "Juan Ledezma",
+    "profileImage": "https://avatars.githubusercontent.com/u/134173597?v=4",
+    "socialNetwork": "instagram",
+    "socialLink": "@Juan_lezzma"
+  },
+  "topics": [
+    {
+      "topic": "verbs",
+      "questions": [
+        {
+          "question": "The code editor _____ a warning whenever it detects an unmatched bracket.",
+          "options": [
+            "displaying",
+            "display",
+            "displays",
+            "to display"
+          ],
+          "answer": "displays"
+        },
+        {
+          "question": "The developer avoided _____ large video files to the repository by storing them on a separate server.",
+          "options": [
+            "uploading",
+            "upload",
+            "to upload",
+            "uploaded"
+          ],
+          "answer": "uploading"
+        },
+        {
+          "question": "During yesterday's workshop, the instructor _____ a script that renamed hundreds of files in seconds.",
+          "options": [
+            "written",
+            "wrote",
+            "write",
+            "writing"
+          ],
+          "answer": "wrote"
+        },
+        {
+          "question": "Before a software update can be installed, the package must _____ by the operating system.",
+          "options": [
+            "verify",
+            "be verifying",
+            "verified",
+            "be verified"
+          ],
+          "answer": "be verified"
+        },
+        {
+          "question": "Why did the automated test _____ when the input field was empty?",
+          "options": [
+            "fails",
+            "fail",
+            "failed",
+            "failing"
+          ],
+          "answer": "fail"
+        }
+      ]
+    }
+  ]
+}
