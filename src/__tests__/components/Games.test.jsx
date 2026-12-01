@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import RoundGame from '../../components/Games/RoundGame';
 import SentenceBuilderItem from '../../components/Games/SentenceBuilderItem';
 import ErrorHunterItem from '../../components/Games/ErrorHunterItem';
+import FillBlankItem from '../../components/Games/FillBlankItem';
 import { toContributor } from '../../helpers/contributors';
 
 const ana = toContributor({ username: 'Ana', socialNetwork: 'tiktok', socialLink: '@ana' }, '2212345-3743');
@@ -95,6 +96,49 @@ describe('Error Hunter', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('The mistake was “will see”');
     group('Sentence words').getAllByRole('button').forEach((b) => expect(b).toBeDisabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByTestId('final-score')).toHaveTextContent('0 / 1');
+  });
+});
+
+describe('Fill in the Blank', () => {
+  const item = {
+    sentence: 'She ___ to school every day.',
+    options: ['go', 'goes', 'going', 'gone'],
+    answer: 'goes',
+    explanation: 'With she we add -s.',
+  };
+
+  test('shows the sentence with a blank and the 4 options', () => {
+    renderGame(FillBlankItem, [item]);
+    start();
+    expect(screen.getByTestId('blank-sentence')).toHaveTextContent(/^She\s+to school every day\.$/);
+    expect(screen.getByLabelText('blank')).toBeInTheDocument();
+    const options = group('Answer options').getAllByRole('button').map((b) => b.textContent);
+    expect(options.sort()).toEqual([...item.options].sort());
+  });
+
+  test('choosing the answer scores, fills the blank and shows the explanation', () => {
+    renderGame(FillBlankItem, [item]);
+    start();
+    fireEvent.click(group('Answer options').getByRole('button', { name: 'goes' }));
+
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('Correct');
+    expect(status).toHaveTextContent('Sentence: She goes to school every day.');
+    expect(status).toHaveTextContent('With she we add -s.');
+    expect(screen.getByTestId('blank-sentence')).toHaveTextContent('She goes to school every day.');
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByTestId('final-score')).toHaveTextContent('1 / 1');
+  });
+
+  test('a wrong option reveals the answer, locks the options and gives no point', () => {
+    renderGame(FillBlankItem, [item]);
+    start();
+    fireEvent.click(group('Answer options').getByRole('button', { name: 'gone' }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('The answer was “goes”');
+    group('Answer options').getAllByRole('button').forEach((b) => expect(b).toBeDisabled());
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByTestId('final-score')).toHaveTextContent('0 / 1');
   });

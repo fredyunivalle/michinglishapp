@@ -41,6 +41,12 @@ const errorItems = [1, 2, 3].map((i) => ({
   correct: "doesn't",
   explanation: 'With she we use doesn’t.',
 }));
+const blanks = [1, 2, 3].map((i) => ({
+  sentence: `She ___ to school ${i} times a week.`,
+  options: ['go', 'goes', 'going', 'gone'],
+  answer: 'goes',
+  explanation: 'With she we add -s.',
+}));
 const words = [
   { id: 1, en: 'cat', es: 'gato' },
   { id: 2, en: 'dog', es: 'perro' },
@@ -53,6 +59,7 @@ const VALID = {
   quiz: { user, topics: [{ topic: 'verbs', questions }] },
   'sentence-builder': { user, sentences },
   'error-hunter': { user, errors: errorItems },
+  'fill-blank': { user, blanks },
   vocabulary: { user, words },
 };
 
@@ -167,6 +174,7 @@ describe('misspelled or unexpected keys (strict)', () => {
     ['quiz', 'topic', 'topics'],
     ['sentence-builder', 'sentence', 'sentences'],
     ['error-hunter', 'error', 'errors'],
+    ['fill-blank', 'blank', 'blanks'],
     ['vocabulary', 'word', 'words'],
   ])('%s: extra top-level key "%s" is reported', (type, key, hint) => {
     const errors = getContentType(type).validate({ ...VALID[type], [key]: [] }, { strict: true });
@@ -337,6 +345,7 @@ describe('every starter template stays in sync with the rules', () => {
       sentences: sentences.map((s, i) => ({ ...s, hint: t.sentences[0].hint.replace(/^.*$/, `Hint ${i}`) })),
     }),
     'error-hunter': (t) => ({ ...t, errors: errorItems }),
+    'fill-blank': (t) => ({ ...t, blanks }),
     vocabulary: (t) => ({ ...t, words }),
   };
 

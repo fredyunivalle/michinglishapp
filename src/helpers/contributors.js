@@ -21,7 +21,7 @@ export const toContributor = (user = {}, studentCode = '') => {
 /**
  * Flattens the student entries of a topic into a list of playable items
  * (questions, sentences…), each one carrying the contributor who wrote it.
- * type: 'quiz' | 'sentence-builder' | 'error-hunter' (see contentTypes.js)
+ * type: 'quiz' | 'sentence-builder' | 'error-hunter' | 'fill-blank' (see contentTypes.js)
  */
 export const extractItemsWithContributor = (entries = [], type = 'quiz') => {
   const { listItems } = getContentType(type);

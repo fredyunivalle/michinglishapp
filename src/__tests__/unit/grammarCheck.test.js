@@ -58,12 +58,21 @@ describe('textsToCheck: the text a player reads when answering correctly', () =>
       { label: 'sentence 1 (corrected)', text: 'She goes home.' },
       { label: 'sentence 1 (explanation)', text: 'Third person.' },
     ]);
+    expect(
+      textsToCheck('fill-blank', {
+        blanks: [{ sentence: 'She ___ home.', options: ['go', 'goes', 'gone', 'going'], answer: 'goes', explanation: 'Third person.' }],
+      }),
+    ).toEqual([
+      { label: 'sentence 1 (completed)', text: 'She goes home.' },
+      { label: 'sentence 1 (explanation)', text: 'Third person.' },
+    ]);
     expect(textsToCheck('vocabulary', { words: [{ en: 'cat', es: 'gato' }] })).toEqual([{ label: 'word 1', text: 'cat' }]);
   });
 
   test('broken items are skipped, not crashed on', () => {
     expect(textsToCheck('quiz', quiz({ question: 1 }, null))).toEqual([]);
     expect(textsToCheck('error-hunter', { errors: [{}, null] })).toEqual([]);
+    expect(textsToCheck('fill-blank', { blanks: [{}, null, { sentence: 'No blank.', answer: 'x' }] })).toEqual([]);
   });
 });
 

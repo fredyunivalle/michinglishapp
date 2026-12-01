@@ -13,6 +13,7 @@ import QuizCard, { FEEDBACK_MS } from '../../components/Quiz/QuizCard';
 import RoundGame from '../../components/Games/RoundGame';
 import SentenceBuilderItem from '../../components/Games/SentenceBuilderItem';
 import ErrorHunterItem from '../../components/Games/ErrorHunterItem';
+import FillBlankItem from '../../components/Games/FillBlankItem';
 import { QUIZ_TOPICS } from '../../config/topics';
 import { getContentType } from '../../config/contentTypes';
 import { extractItemsWithContributor } from '../../helpers/contributors';
@@ -97,9 +98,15 @@ describe('a player who knows the answers wins every round', () => {
     fireEvent.click(within(screen.getByRole('group', { name: 'Sentence words' })).getAllByRole('button')[first]);
   };
 
+  const playFillBlank = (item) => {
+    const options = within(screen.getByRole('group', { name: 'Answer options' })).getAllByRole('button');
+    fireEvent.click(options.find((b) => b.textContent === item.answer));
+  };
+
   test.each([
     ['sentencebuilder', SentenceBuilderItem, playSentenceBuilder, (i) => i.sentence],
     ['errorhunter', ErrorHunterItem, playErrorHunter, (i) => i.sentence],
+    ['fillblank', FillBlankItem, playFillBlank, (i) => i.sentence],
   ])('game: %s', (folder, Item, play) => {
     const topic = QUIZ_TOPICS.find((t) => t.folder === folder);
     const items = extractItemsWithContributor(readTopic(topic), topic.type);

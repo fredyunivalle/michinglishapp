@@ -13,7 +13,7 @@ Every question in the app shows the **name, student code and favorite social net
 ---
 
 ## 1) Overview
-This repository powers **michinglishapp**, a React-based learning app. You can contribute **quiz questions** (verbs, conditionals, modals…), **Vocabulary Puzzle** content (e.g., *adjectives, adverbs, animals, colors, familymembers, feelings,* etc.) or **code**, following the folder and JSON structure required for the app to load them correctly.
+This repository powers **michinglishapp**, a React-based learning app. You can contribute **quiz questions** (verbs, conditionals, modals…), **games** (Sentence Builder, Error Hunter, Fill in the Blank), **Vocabulary Puzzle** content (e.g., *adjectives, adverbs, animals, colors, familymembers, feelings,* etc.) or **code**, following the folder and JSON structure required for the app to load them correctly.
 
 Each student contributes using their **own student code** as the folder name (e.g., `1802038-5555`), not by group names.
 
@@ -109,6 +109,20 @@ Each student provides their **username**, **profile image**, **favorite social n
 - JSON must be valid and properly formatted.
 - Each `id` must be unique within the file.
 - The `en` and `es` values should be short, clear, and properly spelled.
+
+### 5.3 Fill in the Blank (`public/fillblank/<student-code>/info.json`)
+Create it with `npm run contribute -- --topic fillblank --code <your-code>`. At least **3** sentences, each with exactly **one** `___`, **4 different** options, an `answer` equal to one option and a short `explanation`:
+
+```json
+{
+  "user": { "username": "…", "profileImage": "https://…", "socialNetwork": "github", "socialLink": "@…" },
+  "blanks": [
+    { "sentence": "She ___ to school every day.", "options": ["go", "goes", "going", "gone"], "answer": "goes", "explanation": "With she, the verb ends in -s." }
+  ]
+}
+```
+
+Full rules and the other games: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

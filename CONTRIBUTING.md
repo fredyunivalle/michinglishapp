@@ -51,7 +51,7 @@ block, shows a preview of how you will appear, and checks your file with the
 same rules as the pipeline.
 
 **Games** (`--topic`): `sentencebuilder` (Sentence Builder), `errorhunter`
-(Error Hunter).
+(Error Hunter), `fillblank` (Fill in the Blank).
 
 **Quiz topics** (`--topic`): `data` (Check your knowledge), `verbs`,
 `adjectives`, `adverbs`, `linkwords`, `modalspossibility`, `modalsdeduction`,
@@ -130,6 +130,31 @@ Full example: [`public/errorhunter/1802038-5555/info.json`](public/errorhunter/1
 - `correct` replaces `wrong`; `explanation` is one short sentence.
 - 3 to 25 words, starting with a capital letter and ending with `.` `?` or `!`
 
+### Fill in the Blank `info.json`
+
+The player sees your sentence with a blank (`___`) and chooses one of 4
+options. Then the app shows the complete sentence and your explanation.
+Full example: [`public/fillblank/2435300-3743/info.json`](public/fillblank/2435300-3743/info.json)
+
+```json
+{
+  "user": { "username": "Ana Gómez", "profileImage": "https://…", "socialNetwork": "instagram", "socialLink": "@ana_gomez" },
+  "blanks": [
+    {
+      "sentence": "She ___ to school every day.",
+      "options": ["go", "goes", "going", "gone"],
+      "answer": "goes",
+      "explanation": "With he, she and it, the present simple verb ends in -s."
+    }
+  ]
+}
+```
+
+- Exactly **one** blank `___` (three or more underscores) per sentence.
+- **4 different** options; `answer` must be exactly one of them.
+- `explanation` is required: one short sentence (max 160 characters).
+- Starts with a capital letter (or the blank) and ends with `.` `?` or `!`
+
 ### Vocabulary puzzle `info.json`
 
 ```json
@@ -198,9 +223,9 @@ npm run ci     # lint + tests + build
 | Path | What lives there |
 |---|---|
 | `src/config/topics.js` | **the list of topics** (quizzes and games): add one entry here to create a new topic |
-| `src/config/contentTypes.js` | each kind of activity (quiz, sentence-builder, error-hunter, vocabulary): its rules, counting and template |
+| `src/config/contentTypes.js` | each kind of activity (quiz, sentence-builder, error-hunter, fill-blank, vocabulary): its rules, counting and template |
 | `src/games/sentenceTools.js` | word helpers shared by the games and the validation |
-| `src/components/Games/` | `RoundGame` (shared round/score frame), `SentenceBuilderItem`, `ErrorHunterItem` |
+| `src/components/Games/` | `RoundGame` (shared round/score frame), `SentenceBuilderItem`, `ErrorHunterItem`, `FillBlankItem` |
 | `src/config/socialNetworks.js` | allowed social networks and how profile links are built |
 | `src/validation/contentRules.js` | the rules for `info.json` (used by tests, the pipeline and the Contribute page) |
 | `src/components/Quiz/QuizCard.jsx` | the quiz game |

@@ -72,6 +72,7 @@ describe('classifyFile', () => {
     [`public/verbs/${CODE}/info.json`, { kind: 'content', type: 'quiz', section: 'verbs', code: CODE }],
     [`public/sentencebuilder/${CODE}/info.json`, { kind: 'content', type: 'sentence-builder' }],
     [`public/errorhunter/${CODE}/info.json`, { kind: 'content', type: 'error-hunter' }],
+    [`public/fillblank/${CODE}/info.json`, { kind: 'content', type: 'fill-blank' }],
     [`public/vocabulary/animals/${CODE}/info.json`, { kind: 'content', type: 'vocabulary', section: 'vocabulary/animals' }],
     ['public/verbs/index.json', { kind: 'index' }],
     ['public/favicon.ico', { kind: 'asset' }],

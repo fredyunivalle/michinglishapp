@@ -40,6 +40,11 @@ const fakeFiles = {
     user: student.user,
     errors: [{ sentence: 'She go home.', wrong: 'go', correct: 'goes', explanation: 'Third person.' }],
   },
+  'fillblank/index.json': { folders: ['2212345-3743'] },
+  'fillblank/2212345-3743/info.json': {
+    user: student.user,
+    blanks: [{ sentence: 'She ___ home.', options: ['go', 'goes', 'gone', 'going'], answer: 'goes', explanation: 'Third person.' }],
+  },
   'verbs/index.json': { folders: ['2212345-3743'] },
   'verbs/2212345-3743/info.json': student,
 };
@@ -83,6 +88,7 @@ describe('App', () => {
   test.each([
     ['/sentence-builder', /sentence builder/i, 'Available words'],
     ['/error-hunter', /error hunter/i, 'Sentence words'],
+    ['/fill-in-the-blank', /fill in the blank/i, 'Answer options'],
   ])('%s loads the game with student content', async (path, heading, group) => {
     renderAt(path);
     expect(await screen.findByText(/1 sentence\b/)).toBeInTheDocument();

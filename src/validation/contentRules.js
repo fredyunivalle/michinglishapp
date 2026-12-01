@@ -10,7 +10,7 @@
 //     URL, etc.
 
 import { SOCIAL_NETWORK_IDS, isValidHandle, normalizeHandle } from '../config/socialNetworks.js';
-import { findSpans, tokenize } from '../games/sentenceTools.js';
+import { findBlanks, findSpans, splitAtBlank, tokenize } from '../games/sentenceTools.js';
 
 export const STUDENT_CODE_PATTERN = /^\d{7}-\d{4}$/;
 export const OPTIONS_PER_QUESTION = 4;
@@ -21,6 +21,7 @@ export const SENTENCE_MIN_WORDS = 4;
 export const SENTENCE_MAX_WORDS = 15;
 export const ERROR_SENTENCE_MIN_WORDS = 3;
 export const ERROR_SENTENCE_MAX_WORDS = 25;
+export const EXPLANATION_MAX_LENGTH = 160;
 
 // Text from the starter templates that must be replaced before a PR.
 const PLACEHOLDERS = [
@@ -31,7 +32,7 @@ const PLACEHOLDERS = [
   /^english word \d$/i,
   /^palabra \d$/i,
   /^write your (sentence|wrong sentence) here/i,
-  /^explain the mistake/i,
+  /^explain the (mistake|answer)/i,
   /^optional: a short clue/i,
 ];
 const isPlaceholder = (value) => typeof value === 'string' && PLACEHOLDERS.some((re) => re.test(value.trim()));
@@ -46,6 +47,11 @@ export const findPlaceholders = (info) => {
     ...(Array.isArray(info?.words) ? info.words.flatMap((w) => [w?.en, w?.es]) : []),
     ...(Array.isArray(info?.sentences) ? info.sentences.flatMap((x) => [x?.sentence, x?.hint]) : []),
     ...(Array.isArray(info?.errors) ? info.errors.flatMap((x) => [x?.sentence, x?.explanation]) : []),
+    ...listBlanks(info).flatMap((x) => [
+      x?.sentence,
+      x?.explanation,
+      ...(Array.isArray(x?.options) ? x.options : []),
+    ]),
   ];
   const found = [...new Set(values.filter(isPlaceholder))];
   return found.length ? [`replace the template text: ${found.map((v) => `"${v}"`).join(', ')}`] : [];
@@ -64,6 +70,7 @@ export const TOP_LEVEL_KEYS = {
   quiz: ['user', 'topics'],
   'sentence-builder': ['user', 'sentences'],
   'error-hunter': ['user', 'errors'],
+  'fill-blank': ['user', 'blanks'],
   vocabulary: ['user', 'words'],
 };
 
@@ -502,6 +509,90 @@ export const validateErrorHunterInfo = (info, { strict = false } = {}) => {
     errors.push(...findPlaceholders(info));
     if (info.errors.length < STRICT_MIN_QUESTIONS) {
       errors.push(`add at least ${STRICT_MIN_QUESTIONS} sentences (found ${info.errors.length})`);
+    }
+  }
+  return errors;
+};
+
+// ---------------------------------------------------------------------------
+// Fill in the Blank: { user, blanks: [{ sentence, options, answer, explanation }] }
+// ---------------------------------------------------------------------------
+
+export const FILL_BLANK_KEYS = ['sentence', 'options', 'answer', 'explanation'];
+export const listBlanks = (info) => (Array.isArray(info?.blanks) ? info.blanks : []);
+export const blankKey = (item) => (isNonEmptyString(item?.sentence) ? normalize(item.sentence) : null);
+
+const validateBlankItem = (item, label, { strict }) => {
+  const errors = [];
+  ['sentence', 'answer', 'explanation'].forEach((field) => {
+    if (!isNonEmptyString(item[field])) errors.push(`${label}.${field} must be a non-empty string`);
+  });
+
+  if (isNonEmptyString(item.sentence)) {
+    const blanks = findBlanks(item.sentence);
+    if (blanks.length !== 1) {
+      errors.push(`${label}: the sentence must have exactly one blank "___" (found ${blanks.length})`);
+    } else if (!splitAtBlank(item.sentence)) {
+      errors.push(`${label}: write the blank with at least three underscores "___"`);
+    }
+  }
+
+  if (!Array.isArray(item.options)) {
+    errors.push(`${label}.options must be an array`);
+  } else {
+    if (item.options.length !== OPTIONS_PER_QUESTION) {
+      errors.push(`${label}: must have exactly ${OPTIONS_PER_QUESTION} options (found ${item.options.length})`);
+    }
+    if (!item.options.every(isNonEmptyString)) errors.push(`${label}: every option must be a non-empty string`);
+    const normalized = item.options.filter(isNonEmptyString).map(normalize);
+    if (new Set(normalized).size !== normalized.length) errors.push(`${label}: options must not repeat`);
+    if (isNonEmptyString(item.answer)) {
+      if (!item.options.includes(item.answer)) errors.push(`${label}: "answer" must be exactly one of the options`);
+      else errors.push(...findRepeatedWordAtBlank(item.sentence, item.answer, label));
+    }
+  }
+
+  if (isNonEmptyString(item.explanation) && item.explanation.length > EXPLANATION_MAX_LENGTH) {
+    errors.push(`${label}: keep the explanation short (max ${EXPLANATION_MAX_LENGTH} characters)`);
+  }
+
+  if (strict) {
+    if (isNonEmptyString(item.sentence)) {
+      if (!/^[A-Z0-9"'¿¡_]/.test(item.sentence.trim())) errors.push(`${label}: start the sentence with a capital letter`);
+      if (!/[.?!]["']?$/.test(item.sentence.trim())) errors.push(`${label}: end the sentence with . ? or !`);
+      if (item.sentence.length > MAX_TEXT_LENGTH) errors.push(`${label}: text longer than ${MAX_TEXT_LENGTH} characters`);
+    }
+    errors.push(...findUnknownKeys(item, FILL_BLANK_KEYS, label));
+  }
+  return errors;
+};
+
+export const validateFillBlankInfo = (info, { strict = false } = {}) => {
+  if (!info || typeof info !== 'object') return ['info.json must contain a JSON object'];
+  const errors = [...validateUser(info.user, { strict })];
+  if (strict) errors.push(...findUnknownKeys(info, TOP_LEVEL_KEYS['fill-blank'], 'info.json'));
+  if (!Array.isArray(info.blanks) || info.blanks.length === 0) {
+    return [...errors, '"blanks" must be a non-empty array'];
+  }
+
+  const seen = new Set();
+  info.blanks.forEach((item, i) => {
+    const label = `blanks[${i}]`;
+    if (!isPlainObject(item)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+    errors.push(...validateBlankItem(item, label, { strict }));
+    const key = blankKey(item);
+    if (!key) return;
+    if (seen.has(key)) errors.push(`duplicate sentence inside the file: "${item.sentence}"`);
+    seen.add(key);
+  });
+
+  if (strict) {
+    errors.push(...findPlaceholders(info));
+    if (info.blanks.length < STRICT_MIN_QUESTIONS) {
+      errors.push(`add at least ${STRICT_MIN_QUESTIONS} sentences (found ${info.blanks.length})`);
     }
   }
   return errors;

@@ -5,7 +5,14 @@
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { getContentType } from '../../config/contentTypes.js';
-import { applyCorrection, errorTokenIndexes, isSameSentence, tokenize } from '../../games/sentenceTools.js';
+import {
+  applyCorrection,
+  errorTokenIndexes,
+  fillTheBlank,
+  isSameSentence,
+  splitAtBlank,
+  tokenize,
+} from '../../games/sentenceTools.js';
 import { listContentSections, listSubfolders, readJson } from '../../validation/contentFiles.js';
 
 const expectNoErrors = (errors) => expect(errors, `\n  - ${errors.join('\n  - ')}\n`).toEqual([]);
@@ -30,6 +37,11 @@ const PLAY_RULES = {
       ...(fixed !== item.sentence ? [] : [`"${item.sentence}": the correction does not change the sentence`]),
     ];
   },
+  'fill-blank': (item) => [
+    ...(splitAtBlank(item.sentence) ? [] : [`"${item.sentence}": needs exactly one blank "___" to fill`]),
+    ...(item.options.filter((o) => o === item.answer).length === 1 ? [] : [`"${item.sentence}": exactly one option must be the answer`]),
+    ...(fillTheBlank(item.sentence, item.answer) !== item.sentence ? [] : [`"${item.sentence}": the answer does not complete the sentence`]),
+  ],
   vocabulary: (word, all) => {
     const same = all.filter((w) => w.es.trim().toLowerCase() === word.es.trim().toLowerCase());
     return same.length === 1 ? [] : [`"${word.es}" appears twice: the memory cards cannot be told apart`];

@@ -4,6 +4,7 @@ import QuizCard from '../components/Quiz/QuizCard';
 import RoundGame from '../components/Games/RoundGame';
 import SentenceBuilderItem from '../components/Games/SentenceBuilderItem';
 import ErrorHunterItem from '../components/Games/ErrorHunterItem';
+import FillBlankItem from '../components/Games/FillBlankItem';
 import { useTopic } from '../hooks/useContent';
 import { extractItemsWithContributor } from '../helpers/contributors';
 
@@ -18,6 +19,11 @@ const GAMES = {
     itemName: 'sentences',
     instructions: 'Each sentence has exactly one mistake. Tap it to see the correction.',
     Item: ErrorHunterItem,
+  },
+  'fill-blank': {
+    itemName: 'sentences',
+    instructions: 'Choose the word that completes each sentence.',
+    Item: FillBlankItem,
   },
 };
 

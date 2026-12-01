@@ -9,7 +9,9 @@
 // Keep this file free of React imports: Node scripts use it too.
 
 import {
+  blankKey,
   errorItemKey,
+  listBlanks,
   listErrorItems,
   listQuestions,
   listSentences,
@@ -17,6 +19,7 @@ import {
   quizQuestionKey,
   sentenceKey,
   validateErrorHunterInfo,
+  validateFillBlankInfo,
   validateQuizInfo,
   validateSentenceBuilderInfo,
   validateVocabularyInfo,
@@ -76,6 +79,24 @@ export const CONTENT_TYPES = {
       ],
     }),
   },
+  'fill-blank': {
+    label: 'Fill in the Blank',
+    itemName: 'sentences',
+    validate: validateFillBlankInfo,
+    listItems: listBlanks,
+    itemKey: blankKey,
+    itemLabel: (item) => item.sentence,
+    template: () => ({
+      blanks: [
+        {
+          sentence: 'Write your sentence here. Use ___ for the blank.',
+          options: ['option A', 'option B', 'option C', 'option D'],
+          answer: 'option A',
+          explanation: 'Explain the answer in one short sentence.',
+        },
+      ],
+    }),
+  },
   vocabulary: {
     label: 'Vocabulary puzzle',
     itemName: 'pairs',
@@ -118,6 +139,7 @@ export const detectContentType = (info) => {
   if (Array.isArray(info?.words)) return 'vocabulary';
   if (Array.isArray(info?.sentences)) return 'sentence-builder';
   if (Array.isArray(info?.errors)) return 'error-hunter';
+  if (Array.isArray(info?.blanks)) return 'fill-blank';
   return 'quiz';
 };
 

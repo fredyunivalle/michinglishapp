@@ -48,6 +48,17 @@ const TOPICS = [
     description: 'Every sentence has one mistake. Can you find it?',
   },
   {
+    id: 'fillblank',
+    folder: 'fillblank',
+    path: 'fill-in-the-blank',
+    title: 'Fill in the Blank',
+    emoji: '✏️',
+    group: 'games',
+    type: 'fill-blank',
+    level: 'A2–B2',
+    description: 'Choose the word that completes the sentence.',
+  },
+  {
     id: 'verbs',
     folder: 'verbs',
     path: 'verbs',

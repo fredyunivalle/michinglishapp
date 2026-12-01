@@ -1,0 +1,40 @@
+{
+  "user": {
+    "username": "Luis Arenas",
+    "profileImage": "https://github.com/LsYoli.png",
+    "socialNetwork": "github",
+    "socialLink": "@LsYoli"
+  },
+  "blanks": [
+    {
+      "sentence": "She ___ to school every day.",
+      "options": ["go", "goes", "going", "gone"],
+      "answer": "goes",
+      "explanation": "Use goes because the subject she is third person singular."
+    },
+    {
+      "sentence": "We ___ dinner when the phone rang.",
+      "options": ["were having", "have", "are having", "had had"],
+      "answer": "were having",
+      "explanation": "The past continuous shows an action in progress when another one happened."
+    },
+    {
+      "sentence": "I have lived in Cali ___ 2019.",
+      "options": ["since", "for", "during", "from"],
+      "answer": "since",
+      "explanation": "Use since with a point in time and for with a period of time."
+    },
+    {
+      "sentence": "If it rains tomorrow, we ___ at home.",
+      "options": ["will stay", "would stay", "stayed", "stays"],
+      "answer": "will stay",
+      "explanation": "The first conditional uses will plus the base form in the result clause."
+    },
+    {
+      "sentence": "This is the ___ movie I have ever seen.",
+      "options": ["best", "better", "good", "most good"],
+      "answer": "best",
+      "explanation": "Use the superlative form of good, best, with ever in this structure."
+    }
+  ]
+}

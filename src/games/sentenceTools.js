@@ -47,3 +47,30 @@ export const applyCorrection = (sentence, wrong, correct) => {
 
 /** True when the tokens picked by the player rebuild the original sentence. */
 export const isSameSentence = (pickedTokens, sentence) => pickedTokens.join(' ') === tokenize(sentence).join(' ');
+
+// ---------------------------------------------------------------------------
+// Fill in the Blank
+// ---------------------------------------------------------------------------
+
+/** The gap the player fills: three or more underscores ("___"). */
+export const BLANK = '___';
+
+/** Every run of underscores in the sentence ("___", "_____"…). */
+export const findBlanks = (sentence) => (typeof sentence === 'string' ? sentence.match(/_+/g) || [] : []);
+
+/**
+ * Splits a sentence with exactly one blank into [before, after].
+ * Returns null when there is no blank, more than one, or it is shorter than "___".
+ */
+export const splitAtBlank = (sentence) => {
+  const blanks = findBlanks(sentence);
+  if (blanks.length !== 1 || blanks[0].length < BLANK.length) return null;
+  const [before, after] = sentence.split(/_+/);
+  return [before, after];
+};
+
+/** ("She ___ home.", "goes") -> "She goes home." (the sentence unchanged if it has no single blank). */
+export const fillTheBlank = (sentence, answer) => {
+  const parts = splitAtBlank(sentence);
+  return parts ? `${parts[0]}${String(answer).trim()}${parts[1]}` : sentence;
+};

@@ -7,9 +7,10 @@
 //   - quiz: the question with the blank filled with the answer
 //   - sentence builder: the sentence
 //   - error hunter: the corrected sentence and the explanation
+//   - fill in the blank: the sentence with the answer and the explanation
 //   - vocabulary: the English words
 import { getContentType } from '../config/contentTypes.js';
-import { applyCorrection } from '../games/sentenceTools.js';
+import { applyCorrection, fillTheBlank, splitAtBlank } from '../games/sentenceTools.js';
 
 // Questions whose answer is wrong on purpose ("Which sentence is NOT correct?").
 const ASKS_FOR_A_MISTAKE = /\b(not correct|incorrect\w*|errors?|mistakes?|wrong\w*|misus\w*|misplac\w*|awkward\w*|not an?)\b/i;
@@ -44,6 +45,16 @@ export const textsToCheck = (type, info) => {
         ? [
             { label: `sentence ${i + 1} (corrected)`, text: applyCorrection(e.sentence, e.wrong, e.correct) },
             ...(typeof e.explanation === 'string' ? [{ label: `sentence ${i + 1} (explanation)`, text: e.explanation }] : []),
+          ]
+        : [],
+    );
+  }
+  if (type === 'fill-blank') {
+    return items.flatMap((b, i) =>
+      typeof b?.sentence === 'string' && typeof b?.answer === 'string' && splitAtBlank(b.sentence)
+        ? [
+            { label: `sentence ${i + 1} (completed)`, text: fillTheBlank(b.sentence, b.answer) },
+            ...(typeof b.explanation === 'string' ? [{ label: `sentence ${i + 1} (explanation)`, text: b.explanation }] : []),
           ]
         : [],
     );
