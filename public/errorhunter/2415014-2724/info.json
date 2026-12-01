@@ -1,0 +1,34 @@
+{
+  "user": {
+    "username": "Steven Candela",
+    "profileImage": "https://github.com/Steven-Candela.png",
+    "socialNetwork": "github",
+    "socialLink": "@Steven-Candela"
+  },
+  "errors": [
+    {
+      "sentence": "My brother have worked at that software company since 2022.",
+      "wrong": "have",
+      "correct": "has",
+      "explanation": "With third-person singular subjects like my brother, we use has in the present perfect."
+    },
+    {
+      "sentence": "If she would study harder, she would pass the final exam easily.",
+      "wrong": "would study",
+      "correct": "studied",
+      "explanation": "In the second conditional, the if-clause uses the past simple instead of would."
+    },
+    {
+      "sentence": "The new bridge was builded by local engineers in only eight months.",
+      "wrong": "builded",
+      "correct": "built",
+      "explanation": "Build is an irregular verb, so its past participle in the passive voice is built."
+    },
+    {
+      "sentence": "The manager told to the team that the deadline was extended until Friday.",
+      "wrong": "told to",
+      "correct": "told",
+      "explanation": "The verb tell is followed directly by the person without the preposition to."
+    }
+  ]
+}

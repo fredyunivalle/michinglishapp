@@ -1,0 +1,45 @@
+{
+  "user": {
+    "username": "Yoselin Natalia Cardona Serna",
+    "profileImage": "https://lh3.googleusercontent.com/d/1BArOYyb9WFchib00yPGbG3zRXg4NzG3P",
+    "socialNetwork": "other",
+    "socialLink": "@NataliaC"
+  },
+  "topics": [
+    {
+      "topic": "linkwords",
+      "questions": [
+        {
+          "question": "The build passed all unit tests; _____ a critical bug appeared during staging deployment.",
+          "options": [
+            "however,",
+            "therefore,",
+            "because",
+            "unless"
+          ],
+          "answer": "however,"
+        },
+        {
+          "question": "We should deploy the hot fix tonight _____ the system experiences more downtime.",
+          "options": [
+            "before",
+            "whereas",
+            "although",
+            "so that"
+          ],
+          "answer": "before"
+        },
+        {
+          "question": "_____ the tight deadline, the team delivered every sprint goal on time.",
+          "options": [
+            "In spite of",
+            "Because",
+            "Consequently",
+            "Unless"
+          ],
+          "answer": "In spite of"
+        }
+      ]
+    }
+  ]
+}
